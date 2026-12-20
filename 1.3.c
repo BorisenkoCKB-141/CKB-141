@@ -23,15 +23,14 @@ int main()
 {
     double I = 0.0;
     double U = 0.0;
-    double A = 0.0;
 
     printf("Введите силу тока I: ");
-    I = getDouble();
+    double I = getDouble();
 
     printf("Введите напряжение U: ");
-    U = getDouble();
+    double U = getDouble();
 
-    A = Work(I, U);
+    double A = Work(I, U);
 
     printf("Работа электрического тока: %.2f Дж\n", A);
 
