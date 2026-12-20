@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+/**
+ * @brief Вычисляет время прохождения первой половины пути
+ * @param t1 Время на первом участке
+ * @param v1 Скорость на первом участке
+ * @param t2 Время на втором участке
+ * @param v2 Скорость на втором участке
+ * @param t3 Время на третьем участке
+ * @param v3 Скорость на третьем участке
+ * @return Время прохождения половины пути
+ */
+double getTime(const double t1, const double v1,
+               const double t2, const double v2,
+               const double t3, const double v3);
+
+/**
+ * @brief Считывает с клавиатуры число с плавающей точкой
+ * @return Считанное значение
+ */
+double getDouble();
+
+/**
+ * @brief Проверяет, что число положительное
+ * @param x Проверяемое значение
+ */
+void check(const double x);
+
+/**
+ * @brief Точка входа в программу
+ * @return 0, если программа выполнена корректно, иначе не 0
+ */
+int main()
+{
+    printf("Enter t1: ");
+    const double t1 = getDouble();
+    check(t1);
+
+    printf("Enter v1: ");
+    const double v1 = getDouble();
+    check(v1);
+
+    printf("Enter t2: ");
+    const double t2 = getDouble();
+    check(t2);
+
+    printf("Enter v2: ");
+    const double v2 = getDouble();
+    check(v2);
+
+    printf("Enter t3: ");
+    const double t3 = getDouble();
+    check(t3);
+
+    printf("Enter v3: ");
+    const double v3 = getDouble();
+    check(v3);
+
+    const double res = getTime(t1, v1, t2, v2, t3, v3);
+    printf("Time: %.2f\n", res);
+
+    return 0;
+}
+
+double getTime(const double t1, const double v1,
+               const double t2, const double v2,
+               const double t3, const double v3)
+{
+    const double s1 = t1 * v1;
+    const double s2 = t2 * v2;
+    const double s3 = t3 * v3;
+    const double half = (s1 + s2 + s3) / 2.0;
+
+    if (half <= s1)
+    {
+        return half / v1;
+    }
+    else if (half <= s1 + s2)
+    {
+        return t1 + (half - s1) / v2;
+    }
+    else
+    {
+        return t1 + t2 + (half - s1 - s2) / v3;
+    }
+}
+
+double getDouble()
+{
+    double x = 0.0;
+    if (scanf("%lf", &x) != 1)
+    {
+        printf("Error\n");
+        exit(1);
+    }
+    return x;
+}
+
+void check(const double x)
+{
+    if (x <= 0.0)
+    {
+        printf("Error\n");
+        exit(1);
+    }
+}
