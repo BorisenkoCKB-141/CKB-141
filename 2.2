@@ -1,0 +1,54 @@
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+
+/**
+ * @brief Вычисляет значение функции y(x)
+ * @param x Аргумент функции
+ * @return Рассчитанное значение y
+ */
+double calculateY(const double x);
+
+/**
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
+ */
+double getDouble();
+
+/**
+ * @brief Точка входа в программу
+ * @return 1, если программа выполнена корректно, иначе 0
+ */
+int main()
+{
+    printf("Enter x: ");
+    const double x = getDouble();
+
+    const double y = calculateY(x);
+    printf("y = %.4f\n", y);
+
+    return 1;
+}
+
+double calculateY(const double x)
+{
+    if (x < 2.0)
+    {
+        return 1.5 * pow(cos(x), 2);
+    }
+    else
+    {
+        return pow(x - 2.0, 2) + 6.0;
+    }
+}
+
+double getDouble()
+{
+    double value = 0.0;
+    if (scanf("%lf", &value) != 1)
+    {
+        printf("Error: invalid input\n");
+        exit(0);
+    }
+    return value;
+}
