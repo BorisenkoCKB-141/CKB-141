@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+
+/**
+ * @brief Вычисляет периметр прямоугольника
+ * @param a Первая сторона прямоугольника
+ * @param b Вторая сторона прямоугольника
+ * @return Рассчитанное значение периметра
+ */
+double getPerimeter(const double a, const double b);
+
+/**
+ * @brief Вычисляет площадь прямоугольника
+ * @param a Первая сторона прямоугольника
+ * @param b Вторая сторона прямоугольника
+ * @return Рассчитанное значение площади
+ */
+double getArea(const double a, const double b);
+
+/**
+ * @brief Вычисляет длину диагонали прямоугольника
+ * @param a Первая сторона прямоугольника
+ * @param b Вторая сторона прямоугольника
+ * @return Рассчитанное значение диагонали
+ */
+double getDiagonal(const double a, const double b);
+
+/**
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
+ */
+double getDouble();
+
+/**
+ * @brief Проверяет, что сторона — положительное число
+ * @param side Считанное значение стороны прямоугольника
+ */
+void checkSide(const double side);
+
+/**
+ * @brief Точка входа в программу
+ * @return 0, если программа выполнена корректно, иначе 1
+ */
+int main(void)
+{
+    printf("Enter side a: ");
+    const double a = getDouble();
+    checkSide(a);
+
+    printf("Enter side b: ");
+    const double b = getDouble();
+    checkSide(b);
+
+    printf("Perimeter: %.2f\n", getPerimeter(a, b));
+    printf("Area: %.2f\n", getArea(a, b));
+    printf("Diagonal: %.2f\n", getDiagonal(a, b));
+
+    return 0;
+}
+
+double getPerimeter(const double a, const double b)
+{
+    return 2.0 * (a + b);
+}
+
+double getArea(const double a, const double b)
+{
+    return a * b;
+}
+
+double getDiagonal(const double a, const double b)
+{
+    return sqrt(a * a + b * b);
+}
+
+double getDouble(void)
+{
+    double value = 0.0;
+    if (scanf("%lf", &value) != 1)
+    {
+        printf("Error: invalid input\n");
+        exit(1);
+    }
+    return value;
+}
+
+void checkSide(const double side)
+{
+    if (side <= 0.0)
+    {
+        printf("Error: side must be positive\n");
+        exit(1);
+    }
+}
