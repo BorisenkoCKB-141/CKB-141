@@ -8,7 +8,7 @@
  * @param b Вторая сторона прямоугольника
  * @return Рассчитанное значение периметра
  */
-double getPerimeter(const double a, const double b);
+double getperimeter(const double a, const double b);
 
 /**
  * @brief Вычисляет площадь прямоугольника
@@ -16,7 +16,7 @@ double getPerimeter(const double a, const double b);
  * @param b Вторая сторона прямоугольника
  * @return Рассчитанное значение площади
  */
-double getArea(const double a, const double b);
+double getarea(const double a, const double b);
 
 /**
  * @brief Вычисляет длину диагонали прямоугольника
@@ -24,7 +24,7 @@ double getArea(const double a, const double b);
  * @param b Вторая сторона прямоугольника
  * @return Рассчитанное значение диагонали
  */
-double getDiagonal(const double a, const double b);
+double getdiagonal(const double a, const double b);
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
@@ -52,24 +52,24 @@ int main(void)
     const double b = getDouble();
     checkSide(b);
 
-    printf("Perimeter: %.2f\n", getPerimeter(a, b));
-    printf("Area: %.2f\n", getArea(a, b));
-    printf("Diagonal: %.2f\n", getDiagonal(a, b));
+    printf("perimeter: %.2f\n", getPerimeter(a, b));
+    printf("area: %.2f\n", getArea(a, b));
+    printf("diagonal: %.2f\n", getDiagonal(a, b));
 
     return 0;
 }
 
-double getPerimeter(const double a, const double b)
+double getperimeter(const double a, const double b)
 {
     return 2.0 * (a + b);
 }
 
-double getArea(const double a, const double b)
+double getarea(const double a, const double b)
 {
     return a * b;
 }
 
-double getDiagonal(const double a, const double b)
+double getdiagonal(const double a, const double b)
 {
     return sqrt(a * a + b * b);
 }
